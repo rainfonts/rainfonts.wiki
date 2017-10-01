@@ -1,0 +1,67 @@
+Welcome to the rainFonts APIs
+
+The rainFonts APIs are written in Swift with the IBM Kitura web framework. The database is the auto-scale Cloudant database. The fonts themselves are hosted and served from the massively scalable IBM Object Storage.
+
+On the Web, fonts are protected from hotlinking with HTTP referrer checking, Data URIs and metadata licensing. For mobile distribution, the mobile App has built in client to server security.The Rainfonts rest APIs are called from client mobile apps  
+
+This wiki starts with the protocols for the APIs and the Routing definitions for HTTP access. 
+
+
+``` 
+public protocol RainFontsAPI {
+      
+  // MARK: - Fonts
+  // Get all Fonts
+  func getAllFonts(completion: @escaping ([RainFontsItem]?, Error?) -> Void)
+  
+  // Get specific Font
+  func getFont(docId: String, completion: @escaping (RainFontsItem?, Error?) -> Void)
+  
+  // Add Font
+  func addFont(name: String, fontType: String, avgCost: Float, fontURL: String, completion: @escaping (RainFontsItem?, Error?) -> Void)
+  
+  // Clear all Fonts. Yikes!
+  func clearAll(completion: @escaping (Error?) -> Void)
+  
+  // Delete specific Font
+  func deleteFont(docId: String, completion: @escaping (Error?) -> Void)
+  
+  // Update specific Font
+  func updateFont(docId: String, name: String?, fontType: String?, avgCost: Float?, fontURL: String?, completion: @escaping (RainFontsItem?, Error?) -> Void)
+  
+  // Get count of all Fonts
+  func countFonts(completion: @escaping (Int?, Error?) -> Void)
+  
+  // MARK: - REVIEWS
+  // All Reviews for a specfic font
+  func getReviews(fontId: String, completion: @escaping ([ReviewItem]?, Error?) -> Void)
+  
+  // Specific review by id
+  func getReview(docId: String, completion: @escaping (ReviewItem?, Error?) -> Void)
+  
+  // Add review for a specific font
+  func addReview(fontId: String, reviewTitle: String, reviewText: String, reviewStarRating: Int, completion: @escaping (ReviewItem?, Error?) -> Void)
+  
+  // Update a specific review
+  func updateReview(docId: String, fontId: String?, reviewTitle: String?, reviewText: String?, starRating: Int?, completion: @escaping (ReviewItem?, Error?) -> Void)
+  
+  // Delete specific review
+  func deleteReview(docId: String, completion: @escaping (Error?) -> Void)
+  
+  // Count of ALL reviews
+  func countReviews(completion: @escaping (Int?, Error?) -> Void)
+  
+  // Count of reviews for a font
+  func countReviews(fontId: String, completion: @escaping (Int?, Error?) -> Void)
+  
+  // Average star rating for a specific font
+  func averageRating(fontId: String, completion: @escaping (Int?, Error?) -> Void)
+    
+  // upload font to object storage
+  func storeFont(image: Data, withName name: String, inContainer containerName: String, completionHandler: @escaping (_ success: Bool) -> Void) {
+}
+```
+
+
+
+
