@@ -1,1 +1,1 @@
-hi
+[Introduction](https://github.com/rainhut/rainfonts/wiki/RainFonts-API-Introduction)
