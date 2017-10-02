@@ -1,4 +1,3 @@
-Building a Swift Server Side API
 Here's a quick tutorial on writing server side APIs with Swift and Kitura on IBM Bluemix. This tutorial starts by writing the first API for a website project called RainFonts. RainFonts will host and serve webfonts. And on the backend, RainFonts will need robust APIs.
 
 The key to building solid server side APIs in Swift, is understanding Completion Handlers, JSON parsing, Routers, Cloud Database and Cloud Storage.
@@ -15,3 +14,8 @@ Now if you think about APIs, they are asynchronous. When a call is made from a c
 So what is the role of the completion hander? Well the funblock of code can take the results and do something, like updating a UI or sending the result back from an HTTP request.
 
 The funcode closure is always wrapped in curly brackets like so:
+```
+{ (parameters) -> return type in
+statements
+}
+```
