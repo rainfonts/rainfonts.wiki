@@ -8,7 +8,7 @@ Included in this Wiki is a programming tutorial on how the RainFonts API's were 
 
 This introduction starts with the protocols for the APIs and the Routing definitions for HTTP access. 
 
-** API Protocol **
+**API Protocol**
 The RainFontsAPI protocol defines the required functions for the RainFonts Class
 ``` 
 import Foundation
