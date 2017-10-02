@@ -127,6 +127,8 @@ public func routeSetup() {
     router.put("\(reviewsPath)/:id", handler: updateReviewById)
     // Delete review
     router.delete("\(reviewsPath)/:id", handler: deleteReviewById)
+
+// Finish Routes to match APIs 
   }
 ```
 
