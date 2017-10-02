@@ -171,4 +171,5 @@ public func countFonts(completion: @escaping (Int?, Error?) -> Void)
 ```
 
 **Compile and test locally**
+
 The Cloudant NoSQL DB on Bluemix is API compatible with the Apache CouchDB, with a few subtle distinctions. This means we can use CouchDB, as we have done in our first API, test locally ad then pushing our code to the server.
