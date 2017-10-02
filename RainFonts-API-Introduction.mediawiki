@@ -9,6 +9,7 @@ Included in this Wiki is a programming tutorial on how the RainFonts API's were 
 This introduction starts with the protocols for the APIs and the Routing definitions for HTTP access. 
 
 **API Protocol**
+
 The RainFontsAPI protocol defines the required functions for the RainFonts Class
 ``` 
 import Foundation
@@ -66,7 +67,7 @@ public protocol RainFontsAPI {
   // upload actual font to object storage
   func store(image: Data, withName name: String, inContainer containerName: String, completionHandler: @escaping (_ success: Bool) -> Void)
 
-    // MARK: - USER
+// MARK: - USER
   // Add User
   func addUser(userId:String, userName:String, webSite:String, userPlan: Int, details: String, completion: @escaping (RainFontsItem?, Error?) -> Void)
     
