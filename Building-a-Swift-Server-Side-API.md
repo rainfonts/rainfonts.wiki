@@ -105,11 +105,67 @@ let json = JSON(["count": count])
 }
 ```
 
-**Router Handlers that call the APIs**
+**The First API**
+I've created a file called RainFonts.swift. This will contain the class and functions for our APIs.
+Here's the beginning of the file with the countFonts class that conforms to the RainFontsAPI protocol.
+
 ```
-public func getHello(request: RouterRequest, response: RouterResponse, next: @escaping () -> Void) throws {
-        Log.debug("GET - /hello route handler...")
-        response.headers["Content-Type"] = "text/plain; charset=utf-8"
-        try response.status(.OK).send("Hello from the RainFonts APIs!").end()
+import Foundation
+import SwiftyJSON
+import LoggerAPI
+import CouchDB
+import CloudFoundryEnv
+ 
+#if os(Linux)
+ typealias Valuetype = Any
+#else
+ typealias Valuetype = AnyObject
+#endif
+ 
+public enum APICollectionError: Error {
+  case ParseError
+  case AuthError
+}
+ 
+public class RainFonts: RainFontsAPI {
+  static let defaultDBHost = "localhost"
+  static let defaultDBPort = UInt16(5984)
+  static let defaultDBName = "rainfontsapi"
+  static let defaultUsername = "rob"
+  static let defaultPassword = "napali"
+  let dbName = "rainfontsapi"
+  let designName = "rainfontsdesign"
+  let connectionProps: ConnectionProperties
+  .
+  .
+```
+  And finally, here is our first server side swift API called countFonts.
+``` 
+// Count of all the uploaded fonts by accessing the Cloudant database
+// The completion handler is passed back the count and and error
+// @escaping says the funblock completion handler will be called when
+// the count is retreived. An async designator.
+public func countFonts(completion: @escaping (Int?, Error?) -> Void)
+{
+  let couchClient = CouchDBClient(connectionProperties: connectionProps)
+  let database = couchClient.database(dbName)
+// query the db
+  database.queryByView("total_fonts", ofDesign: "fontsdesign", usingParameters: []) { (doc, err) in
+    if let doc = doc, err == nil
+    {
+      if let count = doc["rows"][0]["value"].int
+      {
+      // call the passed funblock (closure) completion handler with the count
+        completion(count, nil)
+      } else
+      {
+        completion(0, nil)
+      }
+    } else
+    {
+    completion(nil, err)
     }
+  }
+}
+
 ```
