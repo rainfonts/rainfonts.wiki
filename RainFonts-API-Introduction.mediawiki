@@ -64,7 +64,7 @@ public protocol RainFontsAPI {
 }
 ```
 
-Routing Definitions for REST access
+HTTP Routing Definitions
 ```
 public func routeSetup() {
     
