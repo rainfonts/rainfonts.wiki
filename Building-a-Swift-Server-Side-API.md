@@ -104,3 +104,12 @@ let json = JSON(["count": count])
  
 }
 ```
+
+**Router Handlers that call the APIs**
+```
+public func getHello(request: RouterRequest, response: RouterResponse, next: @escaping () -> Void) throws {
+        Log.debug("GET - /hello route handler...")
+        response.headers["Content-Type"] = "text/plain; charset=utf-8"
+        try response.status(.OK).send("Hello from the RainFonts APIs!").end()
+    }
+```
