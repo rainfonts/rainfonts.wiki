@@ -52,3 +52,55 @@ func countFonts(completion: @escaping (Int?, Error?) -> Void)
  
 }
 ```
+**Routers & Handlers**
+I'm creating a file called RainFontsController.swift and adding the router and handler to consume our fontCount APIs and process the completion with a funblock. Here's a snippets from the RainFontsController.swift file.
+```
+import Foundation
+import Kitura
+import LoggerAPI
+import SwiftyJSON
+ 
+public final class RainFontsController {
+public let fontsapi: RainFontsAPI
+public let router = Router()
+public let fontsPath = "api/fonts"
+ 
+public init(backend: RainFontsAPI) {
+self.fontsapi = backend
+routeSetup()
+}
+ 
+public func routeSetup() {
+router.all("/*", middleware: BodyParser())
+// RainFonts Handling
+ 
+// Fonts Count is a RESTful GET to fontsPath/count. The handler is getFontsCount below.
+router.get("\(fontsPath)/count", handler: getFontsCount)
+}
+ 
+// Fonts count handler
+private func getFontsCount(request: RouterRequest, response: RouterResponse, next: () -> Void) {
+// Call the countFonts API. Notice that we pass a funblock (closure) parameter that will check for an error and proccess the count, sending int back as a JSON with status once the countFonts API completes.
+fontsapi.countFonts { (count, err) in
+do {
+guard err == nil else {
+try response.status(.badRequest).end()
+Log.error(err.debugDescription)
+return
+}
+guard let count = count else {
+try response.status(.internalServerError).end()
+Log.error("Failed to get count")
+return
+}
+// looks like we got the number of fonts so return this as JSON
+let json = JSON(["count": count])
+try response.status(.OK).send(json: json).end()
+} catch {
+Log.error("Communications Error")
+}
+}
+}
+ 
+}
+```
