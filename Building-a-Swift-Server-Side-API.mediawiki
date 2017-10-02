@@ -19,3 +19,37 @@ The funcode closure is always wrapped in curly brackets like so:
 statements
 }
 ```
+
+So lets consume an API call and see a funblock closure in action. The HTTP API handler in this example returns two parameters, json and error. If you look carefully at the code below, the funblock returned from makeHTTPGetRequest in turn calls the onCompletion funblock passed to the getFontInfo mother function to process the JSON result. See the inline comments. This function both accepts a completion handler as a parameter and processes the makeHTTPGetRequest with a closure.
+ 
+ 
+Our First API
+ 
+Now that we have a basic understanding of how to create as well as consume closure completion handlers, lets go ahead and write our own server side API in Swift. What a great idea, the same coding language on both the client and the server. A coders dream come true.
+ 
+Here's our game plan:
+ 
+1. Create a protocol for your Swift API. This is important because as you add more APIs you will want them orgainized in one file. Protocols define the blueprint requirements for each API, kind of like the old header file definition of a function.
+ 
+2. Setup your Router & Handler. The router makes it possible for anyone to consume your APIs with standard HTTP requests like GET, PUT, POST and DELETE. Your router will use your swift APIs from their handlers. IBM's Kitura framework for server side swift makes it easy for us to create routers.
+ 
+3. Write the API. Write your API function in swift to match your protocol.
+ 
+4. Compile and test locally.
+ 
+5. Publish to Bluemix.
+ 
+Lets build a simple webservice (API) that returns the count of all the fonts we have uploaded to RainFonts. That count value should be in our database. We are going to use a Cloudant database for this example and all the subsequent APIs for RainFonts. Eventually, we will write a complete set of RainFont APIs for hosting and serving webfonts on Bluemix.
+ 
+Protocol
+ 
+Ok, I'm going to create a swift file called RainFontsAPI.swift for the protocol. You can just follow along for now. The protocol file will look like this. Later we can can add more protocols for all the RainFonts APIs.
+```
+public protocol RainFontsAPI {
+ 
+// Get the count of all fonts. Notice that @escaping the funblock means it can be deferred until the function completes; an async closure.
+ 
+func countFonts(completion: @escaping (Int?, Error?) -> Void)
+ 
+}
+```
