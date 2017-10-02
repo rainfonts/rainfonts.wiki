@@ -6,7 +6,7 @@ On the Web, fonts are protected from hotlinking with HTTP referrer checking, Dat
 
 Included in this Wiki is a programming tutorial on how the RainFonts API's were written. 
 
-This introduction starts with the protocols for the APIs and the Routing definitions for HTTP access. 
+This introduction starts with the protocols for the APIs and the Routing definitions for HTTP access.
 
 **API Protocol**
 The RainFontsAPI protocol defines the required functions for the RainFonts Class
