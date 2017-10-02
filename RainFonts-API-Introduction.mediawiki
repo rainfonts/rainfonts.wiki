@@ -3,11 +3,12 @@ Welcome to the rainFonts APIs
 The rainFonts APIs are written in Swift with the IBM Kitura web framework. The database is the auto-scale Cloudant database. The fonts themselves are hosted and served from the massively scalable IBM Object Storage.
 
 On the Web, fonts are protected from hotlinking with HTTP referrer checking, Data URIs and metadata licensing. For mobile distribution, the mobile App has built-in client to server security. The Rainfonts rest APIs are called from client mobile apps.
- 
 
-This wiki starts with the protocols for the APIs and the Routing definitions for HTTP access. 
+Included in this Wiki is a programming tutorial on how the RainFonts API's were written. 
 
+This introduction starts with the protocols for the APIs and the Routing definitions for HTTP access. 
 
+API Protocol
 ``` 
 public protocol RainFontsAPI {
       
@@ -63,6 +64,49 @@ public protocol RainFontsAPI {
 }
 ```
 
+Routing Definitions for REST access
+```
+public func routeSetup() {
+    
+    router.all("/*", middleware: BodyParser())
 
+    // Basic GET request
+    router.get("/hello", handler: getHello)
+    
+    // Fonts Handling
+    // Get all Fonts
+    router.get(fontsPath, handler: getFonts)
+    // Add Font
+    router.post(fontsPath, handler: addFont)
+    // Font Count
+    router.get("\(fontsPath)/count", handler: getFontsCount)
+    // Specific Font
+    router.get("\(fontsPath)/:id", handler: getFontById)
+    // Delete Font
+    router.delete("\(fontsPath)/:id", handler: deleteFontById)
+    // Update Font (PUT)
+    router.put("\(fontsPath)/:id", handler: updateFontById)
+    // Upload Font
+    router.post("\(fontsPath)/upload", handler: uploadFont)
+    
+    // Reviews Handling
+    // Get all reviews for a specific font
+    router.get("\(fontsPath)/reviews/:id", handler: getAllReviewsForFont)
+    // Reviews Count
+    router.get("\(reviewsPath)/count", handler: getReviewsCount)
+    // Reviews count for specific font
+    router.get("\(reviewsPath)/count/:id", handler: getReviewCountForFont)
+    // Average star rating for font
+    router.get("\(reviewsPath)/rating/:id", handler: getAverageRatingForFont)
+    // Get specific review
+    router.get("\(reviewsPath)/:id", handler: getReviewById)
+    // Add review
+    router.post("\(reviewsPath)/:id", handler: addReviewForFont)
+    // update review (PUT)
+    router.put("\(reviewsPath)/:id", handler: updateReviewById)
+    // Delete review
+    router.delete("\(reviewsPath)/:id", handler: deleteReviewById)
+  }
+```
 
 
