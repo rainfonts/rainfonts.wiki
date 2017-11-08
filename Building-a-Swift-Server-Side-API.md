@@ -23,7 +23,20 @@ statements
 So lets consume an API call and see a funblock closure in action. The HTTP API handler in this example returns two parameters, json and error. If you look carefully at the code below, the funblock returned from makeHTTPGetRequest in turn calls the onCompletion funblock passed to the getFontInfo mother function to process the JSON result. See the inline comments. This function both accepts a completion handler as a parameter and processes the makeHTTPGetRequest with a closure.
 
 ```
-Code here
+typealias FunResponse = (JSON, NSError?) -> Void
+ 
+    func makeHTTPGetRequest(path: String, onCompletion: FunResponse) {
+        let request = NSMutableURLRequest(URL: NSURL(string: path)!)
+ 
+        let session = NSURLSession.sharedSession()
+ 
+        let task = session.dataTaskWithRequest(request, completionHandler: {data, response, error -> Void in
+            let json:JSON = JSON(data: data)
+            onCompletion(json, error)
+        })
+        task.resume()
+    }
+
 ```
 
 **Our First API**
