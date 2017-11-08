@@ -20,7 +20,7 @@ statements
 }
 ```
 
-So lets consume an API call and see a funblock closure in action. The HTTP API handler in this example returns two parameters, json and error. If you look carefully at the code below, the funblock returned from makeHTTPGetRequest in turn calls the onCompletion funblock passed to the mother calling function to process the JSON result. This function both accepts a completion handler as a parameter and processes the makeHTTPGetRequest with a closure.
+So lets consume an API call and see a funblock closure in action. The HTTP API handler in this example returns two parameters, json and error. If you look carefully at the code below, the funblock returned from makeHTTPGetRequest in turn calls the onCompletion funblock passed to the getSomething calling function to process the JSON result. This getSomething function both accepts a completion handler as a parameter and processes the makeHTTPGetRequest with a closure.
 
 ```
 typealias FunResponse = (JSON, NSError?) -> Void
