@@ -24,6 +24,15 @@ So lets consume an API call and see a funblock closure in action. The HTTP API h
 
 ```
 typealias FunResponse = (JSON, NSError?) -> Void
+
+let baseURL = "http://api.getsomething.us"
+ 
+    func getSomething(onCompletion: (JSON) -> Void) {
+        let route = baseURL
+        makeHTTPGetRequest(route, onCompletion: { json, err in
+            onCompletion(json as JSON)
+        })
+    }
  
     func makeHTTPGetRequest(path: String, onCompletion: FunResponse) {
         let request = NSMutableURLRequest(URL: NSURL(string: path)!)
