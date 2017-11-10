@@ -68,7 +68,7 @@ Lets build a simple webservice (API) that returns the count of all the fonts we 
 
 **Protocol**
 
-Ok, I'm going to create a swift file called RainFontsAPI.swift for the protocol. You can just follow along for now. The protocol file will look like this. Later we can can add more protocols for all the RainFonts APIs.
+Ok, I'm going to create a swift file called RainFontsAPI.swift for the protocol. You can just follow along for now. The protocol file will look like this. Later we can can add more protocols for all the RainFonts APIs. Notice the completion handler that returns an Int and an Error. The @escaping indicates that the response is async and may take awhile. 
 ```
 public protocol RainFontsAPI {
  
