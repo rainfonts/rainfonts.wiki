@@ -4,23 +4,23 @@ The key to building solid server side APIs in Swift, is understanding Completion
 
 First it is important to understand Completion Handlers
 
-Normally in Swift, functions have data types for their parameters, such as Int or String. But in Swift, it is possible have an entire function's block of code as a parameter. These blocks of code are called a "closure". I'm not sure why they call it a closure. I guess funblock sounds to fun. It's a good way to remember what a closure is though.
+Normally in Swift, functions have data types for their parameters, such as Int or String. But in Swift, it is possible have an entire function's block of code as a parameter. These blocks of code are called a "closure". I'm not sure why they call it a closure. I guess funblock sounds to fun. 
 
 The iOS Developer Documentation describes Closures as
 “Self-contained blocks of functionality that can be passed around and used in your code.”
 
 Now if you think about APIs, they are asynchronous. When a call is made from a client App to a remote server API, the response will take awhile. The cool thing about a completion handling closure, is that it can wait to be called until the API request completes.
 
-So what is the role of the completion hander? Well the funblock of code can take the results and do something, like updating a UI or sending the result back from an HTTP request.
+So what is the role of the completion hander? Well the closure code can take the results and do something, like updating a UI or sending the result back from an HTTP request.
 
-The funcode closure is always wrapped in curly brackets like so:
+The closure is always wrapped in curly brackets like so:
 ```
 { (parameters) -> return type in
 statements
 }
 ```
 
-So lets consume an API call and see a funblock closure in action. The HTTP API handler in this example returns two parameters, json and error. If you look carefully at the code below, the funblock returned from makeHTTPGetRequest in turn calls the onCompletion funblock passed to the getSomething calling function to process the JSON result. This getSomething function both accepts a completion handler as a parameter and processes the makeHTTPGetRequest with a closure.
+So lets consume an API call and see a closure in action. The HTTP API handler in this example returns two parameters, json and error. If you look carefully at the code below, the closure returned from makeHTTPGetRequest in turn calls the onCompletion closure passed to the getSomething calling function to process the JSON result. This getSomething function both accepts a completion handler as a parameter and processes the makeHTTPGetRequest with a closure.
 
 ```
 typealias FunResponse = (JSON, NSError?) -> Void
@@ -72,14 +72,14 @@ Ok, I'm going to create a swift file called RainFontsAPI.swift for the protocol.
 ```
 public protocol RainFontsAPI {
  
-// Get the count of all fonts. Notice that @escaping the funblock means it can be deferred until the function completes; an async closure.
+// Get the count of all fonts. Notice that @escaping the closure means it can be deferred until the function completes; an async closure.
  
 func countFonts(completion: @escaping (Int?, Error?) -> Void)
  
 }
 ```
 **Routers & Handlers**
-I'm creating a file called RainFontsController.swift and adding the router and handler to consume our fontCount APIs and process the completion with a funblock. Here's a snippets from the RainFontsController.swift file.
+I'm creating a file called RainFontsController.swift and adding the router and handler to consume our fontCount APIs and process the completion with a closure. Here's a snippets from the RainFontsController.swift file.
 ```
 import Foundation
 import Kitura
@@ -106,7 +106,7 @@ router.get("\(fontsPath)/count", handler: getFontsCount)
  
 // Fonts count handler
 private func getFontsCount(request: RouterRequest, response: RouterResponse, next: () -> Void) {
-// Call the countFonts API. Notice that we pass a funblock (closure) parameter that will check for an error and proccess the count, sending int back as a JSON with status once the countFonts API completes.
+// Call the countFonts API. Notice that we pass a closure parameter that will check for an error and proccess the count, sending int back as a JSON with status once the countFonts API completes.
 fontsapi.countFonts { (count, err) in
 do {
   guard err == nil else {
@@ -169,7 +169,7 @@ public class RainFonts: RainFontsAPI {
 ``` 
 // Count of all the uploaded fonts by accessing the Cloudant database
 // The completion handler is passed back the count and and error
-// @escaping says the funblock completion handler will be called when
+// @escaping says the closure completion handler will be called when
 // the count is retreived. An async designator.
 public func countFonts(completion: @escaping (Int?, Error?) -> Void)
 {
@@ -181,7 +181,7 @@ public func countFonts(completion: @escaping (Int?, Error?) -> Void)
     {
       if let count = doc["rows"][0]["value"].int
       {
-      // call the passed funblock (closure) completion handler with the count
+      // call the passed closure completion handler with the count
         completion(count, nil)
       } else
       {
