@@ -18,5 +18,5 @@ Kitura Stencil Template Engine
 
 Bulma Flexbox CSS Templates
 
-
+Licensed patent Fromm MFA US 8522127 B2
 
