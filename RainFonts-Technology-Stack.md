@@ -12,11 +12,11 @@ Cloudant server database
 
 IBM Object Storage via AWS S3 clone API
 
-CORS allowed origin font anti-hijacking
+CORS allowed origin for font anti-hijacking security
 
 Kitura Stencil Template Engine
 
 Bulma Flexbox CSS Templates
 
-Licensed patent Fromm MFA US 8522127 B2
+Licensed patent Fromm MFA US 8522127 B2 for distribution
 
