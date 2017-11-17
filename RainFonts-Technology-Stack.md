@@ -10,7 +10,7 @@ CouchDB database for local testing
 
 Cloudant server database 
 
-IBM Object Storage via AWS S3 clone API for font delivery
+IBM Object Cloud Storage via AWS S3 API for font delivery
 
 CORS allowed origin for font anti-hijacking security
 
