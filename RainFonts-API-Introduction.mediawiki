@@ -4,11 +4,13 @@ The rainFonts APIs are written in Swift with the IBM Kitura web framework. The d
 
 On the Web, fonts are protected from hotlinking with HTTP referrer checking, Data URIs and metadata licensing. For mobile distribution, the mobile App has built-in client to server security. The Rainfonts rest APIs are called from client mobile apps.
 
-Included in this Wiki is a programming tutorial on how the RainFonts API's were written. 
+Included in this Wiki is a programming tutorial on how the RainFonts API's are written. 
 
-This introduction starts with the protocols for the APIs and the Routing definitions for HTTP access.
+There’s a Scholastic programming adage: Document how it’s suppose to work, then write the code to match your documentation.  But there’s an Old coders tip: This never works but it’s a good starting point. 
 
-The RainFontsAPI protocol defines the required functions for the RainFonts Class
+Now one good way to document your APIs is with protocols. This introduction starts with the protocols for the APIs and the Routing definitions for HTTP access.
+
+The RainFontsAPI protocol file defines the required functions for the RainFonts Class
 ``` 
 import Foundation
 
