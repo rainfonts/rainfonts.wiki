@@ -1,1 +1,22 @@
-Stack goes here
+##Rainfonts is being built on these technologies and licensed patents#
+
+IBM Bluemix Servers
+
+Server Side Swift
+
+Kitura Framework
+
+CouchDB database for local testing
+
+Cloudant server database 
+
+IBM Object Storage via AWS S3 clone API
+
+CORS allowed origin font anti-hijacking
+
+Kitura Stencil Template Engine
+
+Bulma Flexbox CSS Templates
+
+
+
