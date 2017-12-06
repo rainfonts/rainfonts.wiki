@@ -1,6 +1,6 @@
 ### Rainfonts is being built on these technologies and licensed patents #
 
-IBM Bluemix Servers
+IBM Cloud
 
 Server Side Swift with Xcode
 
